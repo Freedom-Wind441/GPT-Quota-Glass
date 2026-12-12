@@ -51,7 +51,11 @@ jobs:
         run: python -X utf8 tests/frame/run.py
       - name: Isolated legacy risk checks
         if: runner.os == 'Linux'
-        run: python -X utf8 tests/release_host.py
+        run: |
+          python -X utf8 tests/release_host.py || {
+            cat build/validation/tests_v04410_dispersion.py.log build/validation/tests_v04710_orb.py.log
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: checks-${{ runner.os }}
@@ -59,7 +63,7 @@ jobs:
             build/version.json
             build/validation/
       - uses: actions/upload-artifact@v4
-        if: runner.os == 'Linux' && startsWith(github.ref, 'refs/tags/v')
+        if: runner.os == 'Linux' && github.event_name != 'pull_request'
         with:
           name: aligned
           path: build/aligned.apk
