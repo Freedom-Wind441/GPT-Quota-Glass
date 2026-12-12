@@ -27,6 +27,12 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install fonttools Pillow numpy skia-python
+      - name: Install Skia runtime libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1 libgl1
+          python -c 'import skia'
       - run: python -X utf8 tools/bootstrap.py
       - name: GBK default decoding regression
         if: runner.os == 'Windows'
