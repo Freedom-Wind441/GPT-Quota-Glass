@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;class LoginActivity{}

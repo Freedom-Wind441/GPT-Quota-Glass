@@ -1,0 +1,47 @@
+{"source": ["提升通知权限：", null, "\n当前通知格式：", null, "\n系统提升标记：", null, "\n流体云使用 API36 标准通知映射（FluidCapsule 路径），不是 OPPO 泛在卡片模板。圆环与双独立进度条不可用；图标位置、材质和最终提升由系统决定。"], "target": ["Promoted notification access: ", null, "\nNotification format: ", null, "\nPromotion status: ", null, "\nLive Alerts use the standard API 36 notification mapping through FluidCapsule rather than an OPPO card template. Rings and two independent progress bars are unavailable. Icon placement, appearance and final promotion are controlled by the system."]}
+{"source": ["官方页面 · ", null, " · 凭据加密存于本机"], "target": ["Official page · ", null, " · Token encrypted on this device"]}
+{"source": ["本周剩余额度 ", null, "，点击重新查询"], "target": ["Weekly remaining ", null, ", tap to refresh"]}
+{"source": ["近期有消耗 · 目标", null, "分钟检测"], "target": ["Recent decline · target ", null, " min checks"]}
+{"source": ["查询失败（HTTP ", null, "）"], "target": ["Refresh failed (HTTP ", null, ")"]}
+{"source": ["定期播报 · 目标", null, "分钟"], "target": ["Periodic broadcasts · target ", null, "min"]}
+{"source": ["", null, " · 非官方客户端"], "target": ["", null, " · Unofficial client"]}
+{"source": ["", null, " · 提醒阈值 ", null, "%"], "target": ["", null, " · Alert threshold ", null, "%"]}
+{"source": ["每下降", null, "个百分点提醒"], "target": ["Alert for every ", null, " percentage-point decline"]}
+{"source": ["", null, " · 最后一次记录"], "target": ["", null, " · Last observation"]}
+{"source": ["本次查询未更新\n", null, ""], "target": ["This query did not update the reading\n", null, ""]}
+{"source": ["更新日期：", null, " · ", null, ""], "target": ["Updated: ", null, " · ", null, ""]}
+{"source": ["", null, " 重置 · 约", null, "后"], "target": ["", null, " · Resets in ", null, " later"]}
+{"source": ["", null, " · 额度较低"], "target": ["", null, " · Low quota"]}
+{"source": ["上次成功 · ", null, ""], "target": ["Last success · ", null, ""]}
+{"source": ["手动记录 · ", null, ""], "target": ["Manual entry · ", null, ""]}
+{"source": ["本周剩余额度 ", null, "", null, ""], "target": ["Weekly remaining ", null, "", null, ""]}
+{"source": ["提醒阈值  ", null, "%"], "target": ["Alert threshold  ", null, "%"]}
+{"source": ["", null, "剩余额度较低"], "target": ["", null, "Quota remaining is low"]}
+{"source": ["", null, " · 剩余 ", null, ""], "target": ["", null, " · Remaining ", null, ""]}
+{"source": ["预计下次 ", null, ""], "target": ["Next refresh: ", null, ""]}
+{"source": ["", null, "  剩余 ", null, ""], "target": ["", null, "  Remaining ", null, ""]}
+{"source": ["更新 · ", null, ""], "target": ["Updated · ", null, ""]}
+{"source": ["重置 · ", null, ""], "target": ["Resets · ", null, ""]}
+{"source": ["", null, "，剩余 ", null, "，", null, ""], "target": ["", null, ", remaining ", null, ", ", null, ""]}
+{"source": ["", null, " 个百分点"], "target": ["", null, " percentage points"]}
+{"source": ["", null, "小时 ", null, "分钟"], "target": ["", null, "h ", null, "min"]}
+{"source": ["预计重置 ", null, ""], "target": ["Expected reset ", null, ""]}
+{"source": ["本周 · ", null], "target": ["This week · ", null]}
+{"source": ["", null, "", null, "", null, "个百分点"], "target": ["", null, "", null, "", null, "percentage points"]}
+{"source": ["", null, " 分钟前"], "target": ["", null, " min ago"]}
+{"source": ["", null, " 小时前"], "target": ["", null, " h ago"]}
+{"source": ["", null, "天 ", null, "小时"], "target": ["", null, "d ", null, "h"]}
+{"source": ["至少 ", null, ""], "target": ["At least ", null, ""]}
+{"source": ["大于 ", null, ""], "target": ["Greater than ", null, ""]}
+{"source": ["小于 ", null, ""], "target": ["Less than ", null, ""]}
+{"source": ["\n", null, "更新"], "target": ["\n", null, " updated"]}
+{"source": ["", null, "剩余", null, "%"], "target": ["", null, "Remaining ", null, "%"]}
+{"source": ["重置 ", null, ""], "target": ["Reset ", null, ""]}
+{"source": ["", null, "后重置"], "target": ["", null, " laterResets"]}
+{"source": ["", null, " 分钟"], "target": ["", null, " min"]}
+{"source": ["", null, "剩余 ", null, ""], "target": ["", null, "Remaining ", null, ""]}
+{"source": ["", null, "分钟"], "target": ["", null, "min"]}
+{"source": ["", null, " 条"], "target": ["", null, " records"]}
+{"source": ["", null, "限额"], "target": ["", null, " limit"]}
+{"source": ["", null, "秒"], "target": ["", null, "s"]}
+{"source": ["按", null, ""], "target": ["By ", null, ""]}

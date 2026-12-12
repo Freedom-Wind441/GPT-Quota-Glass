@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;import android.content.Context;final class SystemPalette {int primary,container,background,surface,foreground,muted;static SystemPalette read(Context c,boolean dark){return null;}}

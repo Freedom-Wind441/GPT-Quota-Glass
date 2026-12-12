@@ -1,0 +1,43 @@
+    void settingsPage() {
+        settingsAppearanceKey = settingsAppearance();
+        settingsGroup("个性化", true);
+        settingsRow("主题与颜色", "theme", () -> openSection(1));
+        settingsRow("字体", "font", () -> chooseFont());
+        settingsRow("语言", "language", () -> chooseLanguage());
+        settingsRow("显示", "", () -> openSection(12));
+        settingsRow("通知", "", () -> openSection(13));
+        settingsSeparator();
+        settingsGroup("账户与数据", false);
+        settingsRow("ChatGPT 账户", "account", () -> openSection(0));
+        settingsRow("存储管理", "", () -> openSection(14));
+        settingsRow(
+                "备份与恢复",
+                "",
+                () ->
+                        UiStyle.show(
+                                dialogBuilder()
+                                        .setTitle("备份与恢复")
+                                        .setItems(
+                                                new String[] {"保存加密备份", "恢复加密备份"},
+                                                (d, n) -> {
+                                                    backup = new Backup(this);
+                                                    backup.start(n == 1);
+                                                })
+                                        .setNegativeButton("取消", null)));
+        settingsSeparator();
+        settingsGroup("应用与支持", false);
+        settingsRow("权限与诊断", "permission", () -> openSection(2));
+        settingsRow(
+                "使用引导",
+                "",
+                () -> {
+                    wizard = true;
+                    wizardQueriedSession = null;
+                    step = 0;
+                    section = -1;
+                    sectionHistory.clear();
+                    navigate();
+                });
+        settingsRow("关于本应用", "version", () -> openSection(3));
+        settingsSeparator();
+    }

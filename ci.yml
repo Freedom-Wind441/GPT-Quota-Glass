@@ -1,0 +1,112 @@
+name: build-and-risk-checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ANDROID_SDK_ROOT: ${{ github.workspace }}/../toolchain/sdk
+  PYTHONUTF8: '1'
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install fonttools Pillow numpy skia-python
+      - run: python -X utf8 tools/bootstrap.py
+      - name: GBK default decoding regression
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Set-Culture zh-CN
+          $env:PYTHONUTF8 = '0'
+          $env:PYTHONIOENCODING = 'gbk'
+          python tests/verify_resources.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/check_boundaries.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./build-windows.ps1
+      - name: Common production build
+        if: runner.os != 'Windows'
+        run: bash build.sh
+      - run: python -X utf8 tools/lint.py
+      - run: python -X utf8 tests/audit/run.py
+      - run: python -X utf8 tools/build-instrumentation.py
+      - name: Frame consistency contract
+        if: runner.os == 'Linux'
+        run: python -X utf8 tests/frame/run.py
+      - name: Isolated legacy risk checks
+        if: runner.os == 'Linux'
+        run: python -X utf8 tests/release_host.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checks-${{ runner.os }}
+          path: |
+            build/version.json
+            build/validation/
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux' && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: aligned
+          path: build/aligned.apk
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    environment: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: aligned
+          path: input
+      - name: Verify tag, sign APK and verify identity
+        shell: bash
+        env:
+          STORE: ${{ secrets.QUOTA_STORE_BASE64 }}
+          PASS: ${{ secrets.QUOTA_SIGNING_PASSWORD }}
+          ALIAS: ${{ vars.QUOTA_SIGNING_ALIAS }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          bt="$ANDROID_HOME/build-tools/36.0.0"
+          if [[ ! -x "$bt/apksigner" ]]; then bt=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1); fi
+          "$bt/aapt2" dump badging input/aligned.apk > "$RUNNER_TEMP/info"
+          grep -F "package: name='com.shwan.quotaglass'" "$RUNNER_TEMP/info"
+          grep -F "versionName='${GITHUB_REF_NAME#v}'" "$RUNNER_TEMP/info"
+          test -n "$STORE" && test -n "$PASS" || exit 1
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$STORE" | base64 -d > "$key"
+          apk="GPT-Quota-Glass-V${GITHUB_REF_NAME#v}.apk"
+          "$bt/apksigner" sign --ks "$key" --ks-key-alias "${ALIAS:-quota}" --ks-pass env:PASS --v4-signing-enabled false --out "$apk" input/aligned.apk
+          "$bt/apksigner" verify --verbose --print-certs "$apk" | grep -F 'Signer #1 certificate SHA-256 digest: 3d098f0dab0372eec4a5e9c63077d4ade5d38044ea7724b49c21e17a3f2c74b2'
+          "$bt/zipalign" -c -P 16 4 "$apk"
+          sha256sum "$apk" > SHA256SUMS
+      - name: Publish verified pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" GPT-Quota-Glass-V*.apk SHA256SUMS --verify-tag --prerelease --title "Quota Glass $GITHUB_REF_NAME" --notes-file RELEASE.md

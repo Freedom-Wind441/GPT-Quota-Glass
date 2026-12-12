@@ -1,0 +1,70 @@
+        float expansion = role == Role.CARD ? 0 : dp(role == Role.THUMB ? 1.2f : .6f) * press;
+        shape.inset(-expansion, -expansion);
+        float w = shape.width(),
+                h = shape.height(),
+                r = Math.min(radius + expansion, Math.min(w, h) * .5f);
+        float rim =
+                Math.min(
+                        r,
+                        dp(
+                                role == Role.CARD
+                                        ? 3
+                                        : role == Role.NAVIGATION
+                                                ? 8
+                                                : role == Role.THUMB ? 6 : 5));
+        float amount =
+                Math.min(
+                                Math.min(w, h) * .18f,
+                                dp(
+                                        role == Role.CARD
+                                                ? 1.5f
+                                                : role == Role.NAVIGATION
+                                                        ? 7
+                                                        : role == Role.THUMB ? 4 : 3))
+                        * (1 + .15f * press);
+        float blur =
+                dp(
+                        mode == 2
+                                ? 12
+                                : mode == 1
+                                        ? 4
+                                        : role == Role.CARD ? 2 : role == Role.THUMB ? 1.2f : 3);
+        if (liquid) {
+            rim =
+                    Math.min(
+                            Math.min(r, Math.min(w, h) * .34f),
+                            dp(
+                                    role == Role.NAVIGATION
+                                            ? 14
+                                            : role == Role.CARD
+                                                    ? 5
+                                                    : role == Role.THUMB
+                                                            ? 7
+                                                            : role == Role.SELECTION
+                                                                    ? 9 + 3 * press
+                                                                    : 9));
+            amount =
+                    Math.min(
+                                    Math.min(w, h) * .30f,
+                                    dp(
+                                            role == Role.NAVIGATION
+                                                    ? 16
+                                                    : role == Role.CARD
+                                                            ? 4
+                                                            : role == Role.THUMB
+                                                                    ? 9
+                                                                    : role == Role.SELECTION
+                                                                            ? 10 + 4 * press
+                                                                            : 10))
+                            * (1 + .15f * press);
+            blur =
+                    dp(
+                            role == Role.NAVIGATION
+                                    ? 1.6f
+                                    : role == Role.CARD
+                                            ? 1.2f
+                                            : role == Role.THUMB
+                                                    ? .75f
+                                                    : role == Role.SELECTION ? .1f : 1.2f);
+        }
+        int pad = Math.round(Math.max(blur * 3, amount + dp(3)));

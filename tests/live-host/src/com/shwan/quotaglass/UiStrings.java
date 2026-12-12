@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;import android.content.Context;class UiStrings{static boolean english(Context c){return Store.p(c).getInt("language",0)==1;}static String t(Context c,String s){return s;}}

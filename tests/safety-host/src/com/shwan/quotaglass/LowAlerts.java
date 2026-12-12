@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;class LowAlerts {static void evaluate(android.content.Context c){}}

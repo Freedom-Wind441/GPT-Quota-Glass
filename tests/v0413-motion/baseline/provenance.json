@@ -1,0 +1,8 @@
+{
+  "version": "V0.41.2 / 419",
+  "originals": {
+    "SettingsReveal.java": "b63adf33b761218d81845c4622d13a3c2d90d22ad5d1ee01e6a7d6a892a55483",
+    "GlassMaterial.java": "bd0c8122b715ece4b858811e249c056cc3977b6bbd9526cb089c076060163459"
+  },
+  "adaptation": "Only class/constructor names changed for reveal; tint wraps exact opacity and paintOpacity methods."
+}

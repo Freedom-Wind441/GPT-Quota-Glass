@@ -1,0 +1,1 @@
+package android.security.keystore;public class KeyGenParameterSpec implements java.security.spec.AlgorithmParameterSpec {public static class Builder {public Builder(String a,int p){}public Builder setBlockModes(String s){return this;}public Builder setEncryptionPaddings(String s){return this;}public KeyGenParameterSpec build(){return new KeyGenParameterSpec();}}}

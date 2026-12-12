@@ -1,0 +1,24 @@
+package android.animation;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ValueAnimator {
+    public interface Update { void update(ValueAnimator animator); }
+    public static final List<ValueAnimator> live = new ArrayList<>();
+    private long time, duration;
+    private Update update;
+    public static ValueAnimator ofFloat(float from, float to) { return new ValueAnimator(); }
+    public void setDuration(long duration) { this.duration = duration; }
+    public void addUpdateListener(Update update) { this.update = update; }
+    public long getCurrentPlayTime() { return time; }
+    public void start() { live.add(this); update.update(this); }
+    public void cancel() { live.remove(this); }
+    public void advance(long elapsed) {
+        time = Math.min(duration, time + elapsed);
+        update.update(this);
+    }
+    public static void drain() {
+        for (ValueAnimator animator : new ArrayList<>(live)) animator.advance(1200);
+    }
+}

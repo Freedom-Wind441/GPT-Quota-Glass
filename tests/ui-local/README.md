@@ -1,0 +1,1 @@
+Current/Baseline embed exact animateSelection/preview/select method bodies from the named source snapshots. Deterministic animator spy tests cancellation and endpoint synchronization. This is state simulation, not Android GPU/gesture/rendering evidence.

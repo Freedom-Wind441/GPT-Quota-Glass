@@ -1,0 +1,1 @@
+package android.net;public interface IConnectivityManager {public static class Stub {}}

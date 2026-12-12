@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;final class Diagnostics {static void failure(String operation,Throwable error){}}

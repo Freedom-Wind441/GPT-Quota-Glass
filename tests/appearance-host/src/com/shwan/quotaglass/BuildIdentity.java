@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;final class BuildIdentity {static String version(android.content.Context c){return "host-fixture";}}

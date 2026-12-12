@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;class ThemeColors {static int seed(android.content.Context c){return Store.p(c).getInt("theme_seed",0xff007aff);}}

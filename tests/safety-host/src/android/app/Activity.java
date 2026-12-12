@@ -1,0 +1,1 @@
+package android.app;public class Activity {public static final int RESULT_OK=-1,RESULT_CANCELED=0;protected void onResume(){}public void recreate(){}public android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher(){return new android.window.OnBackInvokedDispatcher();}}

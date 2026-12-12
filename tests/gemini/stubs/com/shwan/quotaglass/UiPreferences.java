@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;final class UiPreferences {static boolean publish(android.content.Context c){return true;}static void load(android.content.Context c){}static String fingerprint(){return "";}}

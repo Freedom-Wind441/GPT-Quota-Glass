@@ -1,0 +1,74 @@
+"""Render production-tree HOST layout previews; no Android/GPU/material screenshot claim."""
+from pathlib import Path
+import json,math
+from PIL import Image,ImageDraw,ImageFont
+root=Path(__file__).resolve().parents[2]
+fontroot=root/'res/font'
+font=fontroot/'interface_regular.ttf';bold=fontroot/'interface_semibold.ttf'
+scale=2
+
+def rgba(n):return ((n>>16)&255,(n>>8)&255,n&255)
+def fonts(size,heavy=False):return ImageFont.truetype(str(bold if heavy else font),max(1,round(size*scale)))
+def wrapped(text,f,w):
+ lines=[]
+ for paragraph in text.split('\n'):
+  line=''
+  for char in paragraph:
+   if line and f.getlength(line+char)>max(1,w):lines.append(line);line=char
+   else:line+=char
+  lines.append(line)
+ return lines
+
+def render(path):
+ data=json.loads(path.read_text(encoding="utf-8"));tree=data['tree'];background=rgba(data['palette']['background']);card=rgba(data['palette']['card'])
+ h=min(1250,tree['height']+54);im=Image.new('RGB',(360*scale,int(h*scale)),background);d=ImageDraw.Draw(im)
+ d.text((12*scale,7*scale),'主机版式预览 · 合成数据 · 非 Android 截图',font=fonts(10),fill=(135,135,145))
+ def draw(n,x,y):
+  if not n['visible']:return
+  w=n['width'];h=n['height'];pl,pt,pr,pb=n['pad'];kind=n['type'];tag=n.get('tag','')
+  if kind=='GlassLayout' and tag=='theme:card':d.rounded_rectangle((x*scale,y*scale,(x+w)*scale,(y+h)*scale),radius=24*scale,fill=card)
+  if tag=='theme:primary':d.rounded_rectangle((x*scale,y*scale,(x+w)*scale,(y+h)*scale),radius=24*scale,fill=(38,120,214))
+  if kind=='GlassSegmentedControl':d.rounded_rectangle((x*scale,y*scale,(x+w)*scale,(y+h)*scale),radius=24*scale,fill=card)
+  if 'plot' in n:
+   for cmd in n['plot']:
+    args=cmd['args'];color=rgba(cmd['color']);stroke=max(1,round(cmd['stroke']*scale));kind=cmd['kind'];style=cmd['style']
+    if kind=='line':
+     d.line(((x+args[0])*scale,(y+args[1])*scale,(x+args[2])*scale,(y+args[3])*scale),fill=color,width=stroke)
+    elif kind=='selection':
+     box=((x+args[0])*scale,(y+args[1])*scale,(x+args[2])*scale,(y+args[3])*scale)
+     if style=='STROKE':d.rounded_rectangle(box,radius=args[4]*scale,outline=color,width=stroke)
+     else:d.rounded_rectangle(box,radius=args[4]*scale,fill=color)
+    elif kind=='circle':
+     cx,cy,r=args;box=((x+cx-r)*scale,(y+cy-r)*scale,(x+cx+r)*scale,(y+cy+r)*scale)
+     if style=='STROKE':d.ellipse(box,outline=color,width=stroke)
+     else:d.ellipse(box,fill=color)
+    elif kind=='text':
+     text,tx,ty=args;f=fonts(cmd['size']);tw=f.getlength(text);align=cmd['align'];offset=tw if align=='RIGHT' else tw/2 if align=='CENTER' else 0
+     d.text(((x+tx)*scale-offset,(y+ty)*scale),text,font=f,anchor='ls',fill=color)
+  if 'text' in n:
+   f=fonts(n['size'],n.get('bold',False));color=rgba(n['color'])
+   if tag=='theme:primary':color=(255,255,255)
+   lineheight=n['size']*1.4*scale;lines=wrapped(n['text'],f,(w-pl-pr)*scale)
+   yy=(y+pt)*scale
+   for line in lines:
+    tw=f.getlength(line);xx=(x+pl)*scale
+    if n.get('gravity',0)&8:xx=(x+w-pr)*scale-tw
+    elif n.get('gravity',0)==1:xx=(x+w/2)*scale-tw/2
+    d.text((xx,yy),line,font=f,fill=color);yy+=lineheight
+  children=n.get('children',[]);xx=x+pl;yy=y+pt
+  for c in children:
+   if not c['visible']:continue
+   top=c.get('top',0);bottom=c.get('bottom',0)
+   draw(c,xx,yy+top)
+   if n.get('orientation',1)==0:xx+=c['width']
+   else:yy+=top+c['height']+bottom
+ draw(tree,24,36)
+ return im
+
+names=['daily','large','local','plan','empty']
+images=[render(root/'docs/v0432/view-trees'/f'{name}.json') for name in names]
+for im,name in zip(images,names):im.save(root/'docs/v0432'/f'preview-{name}.png')
+w=720;h=1800;sheet=Image.new('RGB',(3*w,2*h),(232,232,237))
+for i,im in enumerate(images):sheet.paste(im.crop((0,0,w,min(h,im.height))),(i%3*w,i//3*h))
+sheet.save(root/'docs/v0432/layout-contact-sheet.png')
+print('Rendered five host layout previews; not Android screenshots')

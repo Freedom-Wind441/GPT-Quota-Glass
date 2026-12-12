@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 FluidCapsule contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Attribution:
+FluidCapsule https://github.com/Venompool888/FluidCapsule
+Commit 528ac3c185a15512743af893ab0b76c028a6251f
+NotificationFactory.kt and AospLiveUpdatePublisher.kt notification recipe adapted in LiveCapsule.java.
+Capsulyric https://github.com/FrancoGiudans/Capsulyric was reviewed for corroborating the Live Update approach; no Capsulyric source code is incorporated.
+
+V0.31: Rounded-rectangle gradient and circular lens mapping adapted from Kyant0/AndroidLiquidGlass, Copyright 2025 Kyant, Apache License 2.0.
+Source: https://github.com/Kyant0/AndroidLiquidGlass/blob/kmp/backdrop/src/commonMain/kotlin/com/kyant/backdrop/internal/Shaders.kt
+Changes: equal corner radii, View RenderNode input, localized refraction, tint and touch highlight. This is a native adaptation, not the Compose library dependency.
+
+V0.35: AndroidLiquidGlass kmp commit 65ab177e90e5c1d8c62e70cf7755841982da65f6. LiquidBottomTabs.kt / LiquidSlider.kt / LiquidButton.kt / Shaders.kt informed capsule geometry, outward refraction and press interaction. View/RenderNode adaptation; Apache-2.0.
+Noto Sans SC, Noto Serif SC and Inter fonts are redistributed/subset under SIL OFL 1.1; license files bundled.
+Roboto is bundled/subset under SIL OFL 1.1, so the Roboto selection is distinct from an OEM system font.
+
+V0.44.3: Shizuku API/provider/shared/aidl 13.1.5, Copyright RikkaApps contributors (https://github.com/RikkaApps/Shizuku-API), Apache-2.0; HiddenApiBypass 6.1, Copyright LSPosed contributors (https://github.com/LSPosed/AndroidHiddenApiBypass), Apache-2.0. Full licenses in assets/licenses. Maven Central versions and SHA256 in libs/DEPENDENCIES.json.
+Mechanism research: wxxsfxyzm/IslandRecorder @51faf047c4ef683ca3291961c06b6affa28ace3d, GPL-3.0-or-later. No recorder source or privileged framework code copied; quota Binder/publication code is an independent implementation of the system contracts and the referenced technical approach.
+
+Bootstrap Icons — OpenAI and Claude platform marks, MIT License.
+Copyright (c) 2019-2024 The Bootstrap Authors.
+See assets/licenses/bootstrap-icons-MIT.txt. Marks remain their owners' property.

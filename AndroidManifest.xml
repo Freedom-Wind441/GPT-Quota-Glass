@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.shwan.quotaglass" android:versionCode="485" android:versionName="0.48.5">
+ <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="36"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/><uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/><queries><package android:name="com.xiaomi.xmsf"/><package android:name="moe.shizuku.privileged.api"/><provider android:authorities="miui.statusbar.notification.public"/></queries>
+ <application android:label="@string/app_name" android:localeConfig="@xml/locales_config" android:theme="@style/AppTheme" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="false" android:supportsRtl="true">
+  <meta-data android:name="miuiWidgetVersion" android:value="1"/>
+  <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
+  <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="com.shwan.quotaglass.shizuku" android:exported="true" android:enabled="true" android:multiprocess="false" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+  <activity android:icon="@mipmap/ic_launcher" android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+  <receiver android:name=".QuotaWidget" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/></receiver>
+  <receiver android:name=".MiQuotaWidget" android:process=":widgetProvider" android:exported="true" android:label="@string/mi_widget_name"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="miui.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/mi_widget_info"/><meta-data android:name="miuiWidget" android:value="true"/><meta-data android:name="miuiWidgetRefresh" android:value="exposure"/><meta-data android:name="miuiWidgetRefreshMinInterval" android:value="30000"/></receiver>
+  <activity android:name=".LoginActivity" android:exported="false"/>
+  <activity android:name=".ClaudeStatusActivity" android:exported="false"/>
+  <activity android:name=".ClaudeWebActivity" android:process=":claude" android:exported="false"/>
+  <activity android:name=".GeminiWebActivity" android:process=":gemini" android:exported="false"/>
+  <receiver android:name=".ScheduleReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/><action android:name="android.intent.action.TIME_SET"/></intent-filter></receiver>
+  <service android:name=".QueryJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <service android:name=".ClaudeResetJob" android:process=":claude" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <service android:name=".GeminiRefreshJob" android:process=":gemini" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <receiver android:name=".Actions" android:exported="false"/>
+  <service android:name=".UsageObserver" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true" android:label="GPT 额度页读取（可选）"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/observer"/></service>
+ </application>
+</manifest>

@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/mi_widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:background="@drawable/mi_widget_surface" android:gravity="center">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+ <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+  <TextView android:id="@+id/mi_title_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:text="5H" android:textSize="14sp" android:textColor="@color/mi_widget_secondary"/>
+  <TextView android:id="@+id/mi_value_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:text="—" android:textSize="28sp" android:textStyle="bold" android:fontFeatureSettings="tnum" android:textColor="@color/mi_widget_primary"/>
+ </LinearLayout>
+ <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+  <TextView android:id="@+id/mi_title_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:text="@string/mi_widget_week" android:textSize="14sp" android:textColor="@color/mi_widget_secondary"/>
+  <TextView android:id="@+id/mi_value_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:text="—" android:textSize="28sp" android:textStyle="bold" android:fontFeatureSettings="tnum" android:textColor="@color/mi_widget_primary"/>
+ </LinearLayout>
+ </LinearLayout>
+ <TextView android:id="@+id/mi_updated" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:singleLine="true" android:textSize="10sp" android:textColor="@color/mi_widget_secondary" android:text="@string/mi_widget_placeholder"/>
+</LinearLayout>

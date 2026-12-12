@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;class R{static class drawable{static final int ic_live_quota=1;}}

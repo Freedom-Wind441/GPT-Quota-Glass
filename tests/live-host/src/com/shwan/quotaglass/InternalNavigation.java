@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;final class InternalNavigation {static android.content.Intent authorize(android.content.Context c,android.content.Intent intent){return intent;}}

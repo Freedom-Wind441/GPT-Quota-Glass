@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;class MainActivity extends android.content.Context {boolean querying;int toasts,renders;public boolean isDestroyed(){return false;}public boolean isFinishing(){return false;}void toast(String s){toasts++;}void refreshQuotaPresentation(){render();}void render(){renders++;}}

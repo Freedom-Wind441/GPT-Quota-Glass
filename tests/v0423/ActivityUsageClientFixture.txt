@@ -1,0 +1,24 @@
+package com.shwan.quotaglass;
+import android.content.Context;
+import com.shwan.quotaglass.core.ActivityUsage;
+import com.shwan.quotaglass.core.ActivityUsage.Metric;
+import java.time.*;
+import java.util.*;
+import java.util.function.Consumer;
+class ActivityUsageClient {
+    static class Request {final Metric metric;final LocalDate start,end;Request(Metric metric,int days){this.metric=metric;end=LocalDate.now(ZoneOffset.UTC);start=end.minusDays(days-1);}}
+    enum Status {READY,AUTH,UNSUPPORTED,LIMITED,NETWORK,PAYLOAD,BUSY,CANCELLED}
+    enum Phase {IDENTITY,HTTP,BODY,FORMAT,COMPLETE,BUSY}
+    static class Outcome {
+        final Status status; final ActivityUsage data; final String owner; final long generation;
+        final Metric metric; final LocalDate start,end; final Phase phase; final int http,bytes; final long readAt;
+        Outcome(Status s, ActivityUsage d,String o,long g,Metric m,LocalDate start,LocalDate end,Phase p,int h,int b,long at){
+            status=s;data=d;owner=o;generation=g;metric=m;this.start=start;this.end=end;phase=p;http=h;bytes=b;readAt=at;
+        }
+    }
+    static List<Consumer<Outcome>> callbacks=new ArrayList<>();
+    static Metric requested;static int days;
+    static void fetch(Context c,Metric m,int n,Consumer<Outcome> callback){fetch(c,new Request(m,n),callback);}
+    static void fetch(Context c,Request r,Consumer<Outcome> callback){requested=r.metric;days=(int)java.time.temporal.ChronoUnit.DAYS.between(r.start,r.end)+1;callbacks.add(callback);}
+    static boolean current(Context c,Outcome o){return o.owner.equals(Store.p(c).getString(QuotaHistoryStore.ACCOUNT,""))&&o.generation==QueryState.generation(c);}
+}

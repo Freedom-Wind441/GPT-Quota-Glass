@@ -1,0 +1,1 @@
+package android.util;public class Base64 {public static final int URL_SAFE=8,NO_WRAP=2,NO_PADDING=1;public static String encodeToString(byte[] b,int flags){return java.util.Base64.getEncoder().encodeToString(b);}public static byte[] decode(String s,int f){return (f&8)!=0?java.util.Base64.getUrlDecoder().decode(s):java.util.Base64.getDecoder().decode(s);}}

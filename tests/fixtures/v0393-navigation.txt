@@ -1,0 +1,131 @@
+// Unmodified V0.39.3 methods retained only for before/after regression.
+void settleNavigation() {
+        navigationToken++;
+        if (!paging)
+            return;
+        renderGeneration++;
+        for (int i = contentHost.getChildCount() - 1; i >= 0; i--) {
+            View v = contentHost.getChildAt(i);
+            v.animate().cancel();
+            if (v != currentScroll)
+                contentHost.removeView(v);
+        }
+        currentScroll.setTranslationX(0);
+        currentScroll.setAlpha(1);
+        ((ChromeScrollView) currentScroll).blockTransitionInput(false);
+        previewScroll = null;
+        paging = false;
+        pruneTracked();
+        if (navigationDock != null)
+            navigationDock.select(tab);
+    }
+void renderFrame() {
+        displayedVersion = QueryState.version(this);
+        if (themeAnimator != null) {
+            themeAnimator.cancel();
+            themeAnimator = null;
+        }
+        navigationToken++;
+        renderGeneration++;
+        if (contentHost != null)
+            for (int i = 0; i < contentHost.getChildCount(); i++)
+                contentHost.getChildAt(i).animate().cancel();
+        clearPreview();
+        if (currentScroll != null)
+            scrollPositions.put(contentKey, currentScroll.getScrollY());
+        contentKey = navigationKey();
+        paging = false;
+        wizardFooter = null;
+        wizardDots = wizardNext = wizardBack = null;
+        wizardRing = null;
+        wizardPercent = null;
+        h.removeCallbacks(deferredWizardRefresh);
+        navigationDock = null;
+        renderedWizard = wizard;
+        freshTexts.clear();
+        resetTexts.clear();
+        queryButtons.clear();
+        int y =
+                currentScroll == null
+                        ? scrollPositions.getOrDefault(contentKey, 0)
+                        : currentScroll.getScrollY();
+        colors = new ThemeColors(uiContext());
+        dark = ThemeColors.isDark(uiContext());
+        fg = colors.fg;
+        muted = colors.muted;
+        card = colors.card;
+        accent = colors.accent;
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(1);
+        root.setBackgroundColor(colors.background);
+        root.setOnApplyWindowInsetsListener(
+                (v, i) -> {
+                    android.graphics.Insets b = i.getInsets(WindowInsets.Type.systemBars());
+                    v.setPadding(b.left, b.top, b.right, b.bottom);
+                    return i;
+                });
+        ScrollView scroll = new ChromeScrollView(this);
+        currentScroll = scroll;
+        scroll.setFillViewport(true);
+        contentHost = new BackdropContent(this, colors.background);
+        contentHost.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+        root.addView(contentHost, new LinearLayout.LayoutParams(-1, 0, 1));
+        page = new LinearLayout(this);
+        page.setOrientation(1);
+        page.setPadding(dp(24), dp(20), dp(24), dp(24));
+        if (wizard)
+            page.setGravity(Gravity.CENTER);
+        ((ChromeScrollView) scroll).attachContent(page);
+        scroll.post(() -> scroll.scrollTo(0, y));
+        SwipeRoot touchRoot =
+                new SwipeRoot(
+                        this,
+                        new SwipeRoot.Listener() {
+                            public boolean enabled() {
+                                return !paging;
+                            }
+
+                            public void drag(float dx) {
+                                gestureDrag(dx);
+                            }
+
+                            public void release(float dx, float velocity, boolean canceled) {
+                                swipeRelease(dx, velocity, canceled);
+                            }
+                        });
+        screenRoot = touchRoot;
+        touchRoot.addView(root, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(touchRoot);
+        root.requestApplyInsets();
+        UiStyle.systemBars(this, dark);
+        if (wizard) {
+            renderWizard(root);
+            return;
+        }
+        buildMainPage();
+        GlassDock dock =
+                new GlassDock(uiContext(), contentHost, tab, tab, index -> switchTab(index));
+        dock.currentTabPage(section < 0);
+        lastTab = tab;
+        navigationDock = dock;
+        root.removeView(contentHost);
+        FrameLayout layer = new FrameLayout(this);
+        scroll.setPadding(0, 0, 0, 0);
+        scroll.setClipToPadding(false);
+        layer.addView(contentHost, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout.LayoutParams floating =
+                new FrameLayout.LayoutParams(
+                        Math.min(dp(328), getResources().getDisplayMetrics().widthPixels - dp(40)),
+                        dp(getResources().getConfiguration().fontScale > 1.3f ? 80 : 68),
+                        Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        floating.setMargins(0, 0, 0, dp(12));
+        FrameLayout dockLayer = new FrameLayout(this);
+        boolean liquidDock = UiStyle.mode(uiContext()) == 0;
+        dockLayer.setClipChildren(!liquidDock);
+        dockLayer.setClipToPadding(!liquidDock);
+        dockLayer.addView(dock, floating);
+        layer.addView(dockLayer, new FrameLayout.LayoutParams(-1, -1));
+        root.addView(layer, new LinearLayout.LayoutParams(-1, 0, 1));
+        page.setPadding(dp(24), dp(20), dp(24), dp(100));
+        reserveWidgetViewport(scroll);
+    }

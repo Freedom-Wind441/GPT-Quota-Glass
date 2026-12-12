@@ -1,0 +1,5 @@
+<rotate xmlns:android="http://schemas.android.com/apk/res/android" android:fromDegrees="-90" android:toDegrees="-90" android:pivotX="50%" android:pivotY="50%">
+ <shape android:shape="ring" android:innerRadiusRatio="2.35" android:thicknessRatio="18.18" android:useLevel="false">
+  <size android:width="200dp" android:height="200dp"/><solid android:color="#601D2D45"/>
+ </shape>
+</rotate>

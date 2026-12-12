@@ -1,0 +1,1 @@
+package android.content;import java.util.*;public class Intent{public final Class<?> target;public String action;public final Map<String,Integer> extras=new HashMap<>();public Intent(Context c,Class<?> t){target=t;}public Intent setAction(String a){action=a;return this;}public Intent putExtra(String k,int v){extras.put(k,v);return this;}}

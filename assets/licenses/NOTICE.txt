@@ -1,0 +1,7 @@
+GlassMaterial's rounded rectangle SDF, gradient and circle refraction mapping are adapted from
+AndroidLiquidGlass / Backdrop, Copyright 2025 Kyant, licensed under Apache-2.0.
+Upstream: https://github.com/Kyant0/AndroidLiquidGlass
+Branch kmp, commit 65ab177e90e5c1d8c62e70cf7755841982da65f6, reviewed 2026-10-08.
+Changes: native Android View/RenderNode adapter, uniform round corners, inward mapping,
+project-specific material roles, background capture and separate clear foreground.
+This app does not link the Compose Backdrop library or reproduce all of its behaviours.

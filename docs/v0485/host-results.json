@@ -1,0 +1,219 @@
+[
+  {
+    "command": "bash tests/gemini/run.sh",
+    "exit_code": 0,
+    "seconds": 2.76,
+    "log": "tests_gemini_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/gemini-ui-host/run.sh",
+    "exit_code": 0,
+    "seconds": 2.57,
+    "log": "tests_gemini-ui-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v0480/gemini_entry.py",
+    "exit_code": 0,
+    "seconds": 1.61,
+    "log": "tests_v0480_gemini_entry.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/verify_resources.py",
+    "exit_code": 0,
+    "seconds": 0.2,
+    "log": "tests_verify_resources.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/verify_serif_font.py",
+    "exit_code": 0,
+    "seconds": 0.34,
+    "log": "tests_verify_serif_font.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/history-host/run.sh",
+    "exit_code": 0,
+    "seconds": 6.73,
+    "log": "tests_history-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/claude-host/run.sh",
+    "exit_code": 0,
+    "seconds": 4.7,
+    "log": "tests_claude-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/claude-ui-host/run.sh",
+    "exit_code": 0,
+    "seconds": 4.02,
+    "log": "tests_claude-ui-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/host.sh",
+    "exit_code": 0,
+    "seconds": 2.99,
+    "log": "tests_host.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/appearance-host/run.sh",
+    "exit_code": 0,
+    "seconds": 2.43,
+    "log": "tests_appearance-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/settings-host/run.sh",
+    "exit_code": 0,
+    "seconds": 3.81,
+    "log": "tests_settings-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/text-host/run.sh",
+    "exit_code": 0,
+    "seconds": 5.36,
+    "log": "tests_text-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/live.sh",
+    "exit_code": 0,
+    "seconds": 2.23,
+    "log": "tests_live.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/safety-host/run.sh",
+    "exit_code": 0,
+    "seconds": 2.96,
+    "log": "tests_safety-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/preview-local/run.sh",
+    "exit_code": 0,
+    "seconds": 1.66,
+    "log": "tests_preview-local_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/architecture-host/run.sh",
+    "exit_code": 0,
+    "seconds": 4.39,
+    "log": "tests_architecture-host_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/n4-host/run.py",
+    "exit_code": 0,
+    "seconds": 2.84,
+    "log": "tests_n4-host_run.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v0435/run.py",
+    "exit_code": 0,
+    "seconds": 10.11,
+    "log": "tests_v0435_run.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/v0443/run.sh",
+    "exit_code": 0,
+    "seconds": 14.33,
+    "log": "tests_v0443_run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/mi-snapshot-host.sh",
+    "exit_code": 0,
+    "seconds": 1.56,
+    "log": "tests_mi-snapshot-host.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/verify_widget_contract.py",
+    "exit_code": 0,
+    "seconds": 0.37,
+    "log": "tests_verify_widget_contract.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/verify_widget_material.py",
+    "exit_code": 0,
+    "seconds": 0.22,
+    "log": "tests_verify_widget_material.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v04410/dispersion.py",
+    "exit_code": 0,
+    "seconds": 0.59,
+    "log": "tests_v04410_dispersion.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v0477/scroll-title.py",
+    "exit_code": 0,
+    "seconds": 1.19,
+    "log": "tests_v0477_scroll-title.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v0476/dialog-host.py",
+    "exit_code": 0,
+    "seconds": 1.9,
+    "log": "tests_v0476_dialog-host.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "bash tests/v0476/dock-run.sh",
+    "exit_code": 0,
+    "seconds": 1.55,
+    "log": "tests_v0476_dock-run.sh.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/verify_glass_paint.py",
+    "exit_code": 0,
+    "seconds": 1.8,
+    "log": "tests_verify_glass_paint.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v04710/orb.py",
+    "exit_code": 0,
+    "seconds": 0.53,
+    "log": "tests_v04710_orb.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v04711/oobe.py",
+    "exit_code": 0,
+    "seconds": 1.65,
+    "log": "tests_v04711_oobe.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v04712/spring.py",
+    "exit_code": 0,
+    "seconds": 1.5,
+    "log": "tests_v04712_spring.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  },
+  {
+    "command": "python3 tests/v04214/run-dock.py",
+    "exit_code": 0,
+    "seconds": 1.63,
+    "log": "tests_v04214_run-dock.py.log",
+    "environment": "host adapters / CPU; isolated generated tree"
+  }
+]

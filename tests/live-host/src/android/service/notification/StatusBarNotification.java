@@ -1,0 +1,1 @@
+package android.service.notification;import android.app.Notification;public class StatusBarNotification{int id;Notification n;public StatusBarNotification(int id,Notification n){this.id=id;this.n=n;}public int getId(){return id;}public Notification getNotification(){return n;}}

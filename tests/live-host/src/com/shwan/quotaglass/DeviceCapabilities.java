@@ -1,0 +1,1 @@
+package com.shwan.quotaglass;class DeviceCapabilities {static DeviceCapabilities current(){return new DeviceCapabilities();}boolean fluidCloudSupported(){return android.os.Build.VERSION.SDK_INT>=36;}}

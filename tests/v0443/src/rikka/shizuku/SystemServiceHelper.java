@@ -1,0 +1,1 @@
+package rikka.shizuku;public class SystemServiceHelper {public static android.os.IBinder getSystemService(String s){return new android.os.IBinder(){};}}

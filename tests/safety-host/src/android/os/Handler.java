@@ -1,0 +1,1 @@
+package android.os;public class Handler {public static final java.util.Queue<Runnable> pending=new java.util.concurrent.ConcurrentLinkedQueue<>();public Handler(Looper l){}public boolean post(Runnable r){pending.add(r);return true;}public static void drain(){Runnable r;while((r=pending.poll())!=null)r.run();}}

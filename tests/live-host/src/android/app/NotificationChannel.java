@@ -1,0 +1,1 @@
+package android.app;public class NotificationChannel{public final String id;public int importance;public NotificationChannel(String a,String b,int c){id=a;importance=c;}public int getImportance(){return importance;}public void setDescription(String s){}public void setSound(Object a,Object b){}public void enableVibration(boolean b){}}

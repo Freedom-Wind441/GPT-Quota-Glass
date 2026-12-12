@@ -1,0 +1,1 @@
+package rikka.shizuku;public class ShizukuBinderWrapper implements android.os.IBinder {public ShizukuBinderWrapper(android.os.IBinder b){}}
